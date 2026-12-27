@@ -4,14 +4,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#292929">
-<meta name="description" content="Create and share Fearneroll'd links.">
+<meta name="theme-color" content="#222222">
 <title>Fearneroll'd Generator</title>
 
 <style>
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
@@ -24,25 +21,22 @@ header {
     background: #292929;
     color: white;
     text-align: center;
-    padding: 24px 12px;
+    padding: 24px;
     border-bottom: 5px solid #777;
 }
 
 header h1 {
     margin: 0;
-    font-size: 34px;
+    font-size: 36px;
 }
 
-header p {
-    color: #ccc;
-    margin-bottom: 0;
-}
+header p { color: #ccc; }
 
 main {
     background: white;
     border: 1px solid #ccc;
-    max-width: 620px;
-    margin: 35px auto;
+    max-width: 650px;
+    margin: 30px auto;
     padding: 25px;
     box-shadow: 0 2px 6px #ccc;
 }
@@ -52,93 +46,92 @@ h2 {
     padding-bottom: 12px;
 }
 
-p {
-    line-height: 1.5;
-}
-
-.video {
+.video, .resultbox {
     background: #f4f4f4;
     border: 1px solid #ddd;
     padding: 15px;
-    margin: 20px 0;
-    overflow-wrap: anywhere;
+    margin: 18px 0;
 }
 
-.video strong {
-    display: block;
-    margin-bottom: 8px;
-}
-
-button, select {
+input, select {
+    padding: 12px;
+    border: 1px solid #aaa;
     font-size: 14px;
-    padding: 11px 15px;
-    border: 1px solid #222;
+    max-width: 100%;
+}
+
+#output {
+    width: 100%;
+    margin: 10px 0;
 }
 
 button {
     background: #333;
     color: white;
-    cursor: pointer;
+    border: 1px solid #222;
+    padding: 11px 16px;
     margin: 4px 3px 4px 0;
+    cursor: pointer;
 }
 
-button:hover {
-    background: #555;
-}
+button:hover { background: #555; }
 
-button:focus, select:focus {
+button:focus, input:focus, select:focus {
     outline: 2px solid #777;
     outline-offset: 2px;
 }
 
-select {
-    background: white;
-    margin: 8px 0;
-}
-
-#result {
-    display: none;
-    border: 1px solid #ccc;
-    background: #fafafa;
-    padding: 15px;
-    margin-top: 20px;
-}
-
-#output {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #aaa;
-    margin: 8px 0;
-    font-size: 14px;
-}
+#result { display: none; }
 
 .notice {
     background: #eee;
     padding: 12px;
     font-size: 13px;
     color: #555;
-    margin-top: 20px;
 }
 
 footer {
     text-align: center;
+    padding: 20px;
     color: #777;
     font-size: 12px;
-    padding: 20px;
 }
+
+/* Redirect page */
 
 #rollpage {
     display: none;
+    max-width: 650px;
+    margin: 55px auto;
+    padding: 35px 20px;
     text-align: center;
-    padding: 100px 20px;
+    background: white;
+    border: 1px solid #ccc;
+    box-shadow: 0 2px 6px #ccc;
 }
 
 #rollpage h1 {
     font-size: 38px;
+    animation: appear .5s ease-out;
 }
 
-#rollpage p {
-    color: #555;
+@keyframes appear {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.progress {
+    height: 10px;
+    background: #ddd;
+    margin: 22px 0;
+    overflow: hidden;
+}
+
+#bar {
+    width: 100%;
+    height: 100%;
+    background: #333;
+    transition: width .1s linear;
 }
 
 #countdown {
@@ -146,14 +139,10 @@ footer {
     font-weight: bold;
 }
 
-@media (max-width: 650px) {
-    main {
+@media(max-width: 680px) {
+    main, #rollpage {
         margin: 15px;
         padding: 18px;
-    }
-
-    #rollpage {
-        padding-top: 65px;
     }
 }
 </style>
@@ -163,295 +152,246 @@ footer {
 
 <header>
     <h1>Fearneroll'd</h1>
-    <p>The Fearneroll'd Generator</p>
+    <p>The custom Fearneroll'd generator</p>
 </header>
 
 <main id="generator">
 
-    <h2>Generate a Fearneroll'd link</h2>
+<h2>Create a Fearneroll'd link</h2>
 
-    <p>
-        Welcome to Fearneroll'd! Generate your own
-        Fearneroll'd link and share it with your friends.
-    </p>
+<p>
+Welcome to Fearneroll'd! Create a link and share
+the surprise with your friends.
+</p>
 
-    <div class="video">
-        <strong>Selected Fearneroll video:</strong>
-        YouTube video ID: 06_41mktQmA
-        <br>
-        <small>Destination permanently selected.</small>
-    </div>
+<div class="video">
+<strong>Selected video:</strong>
+https://www.youtube.com/watch?v=06_41mktQmA
+<br><small>Fixed destination. Cannot be changed.</small>
+</div>
 
-    <label for="delay"><strong>Redirect countdown:</strong></label>
+<label for="delay"><strong>Redirect speed:</strong></label>
+<br><br>
+
+<select id="delay">
+    <option value="0">Instant</option>
+    <option value="1" selected>Quick (1 second)</option>
+    <option value="2">2 seconds</option>
+    <option value="3">3 seconds</option>
+    <option value="5">5 seconds</option>
+    <option value="10">10 seconds</option>
+</select>
+
+<p>
+<button onclick="generate()">Generate link</button>
+</p>
+
+<div id="result" class="resultbox">
+    <h3>Your Fearneroll'd link is ready!</h3>
+    <input id="output" readonly>
     <br>
+    <button onclick="copyLink()">Copy link</button>
+    <button onclick="testLink()">Test link</button>
+    <button onclick="generate()">Generate another</button>
+    <p id="copyStatus" aria-live="polite"></p>
+</div>
 
-    <select id="delay">
-        <option value="3">3 seconds</option>
-        <option value="5">5 seconds</option>
-        <option value="10">10 seconds</option>
-        <option value="15">15 seconds</option>
-        <option value="30">30 seconds</option>
-    </select>
+<hr>
 
-    <p>
-        <button type="button" onclick="generate()">
-            Generate Fearneroll'd link
-        </button>
-    </p>
+<h3>Generator statistics</h3>
+<p>Links generated on this browser: <strong id="count">0</strong></p>
+<button onclick="resetCount()">Reset statistics</button>
 
-    <div id="result">
-        <h3>Your link is ready!</h3>
+<hr>
 
-        <input id="output" type="text" readonly>
+<h3>About Fearneroll'd</h3>
+<p>
+Fearneroll'd is a custom video redirect prank.
+Every generated link leads to the same video.
+</p>
 
-        <button type="button" onclick="copyLink()">
-            Copy link
-        </button>
-
-        <button type="button" onclick="testLink()">
-            Test link
-        </button>
-
-        <button type="button" onclick="generate()">
-            Generate another
-        </button>
-
-        <p id="copyStatus" aria-live="polite"></p>
-    </div>
-
-    <hr>
-
-    <h3>Generator statistics</h3>
-
-    <p>
-        Links generated on this browser:
-        <strong id="count">0</strong>
-    </p>
-
-    <button type="button" onclick="resetCount()">
-        Reset statistics
-    </button>
-
-    <div class="notice">
-        All Fearneroll'd links lead to the same selected video.
-        No accounts or database required.
-    </div>
+<div class="notice">
+No account required. No database required.
+Share generated links with anyone.
+</div>
 
 </main>
 
 <div id="rollpage">
     <h1>You've been Fearneroll'd!</h1>
 
-    <p>Congratulations! You've found a Fearneroll'd link.</p>
+    <p>Well, you weren't expecting that, were you?</p>
+
+    <div class="progress">
+        <div id="bar"></div>
+    </div>
 
     <p id="countdown" aria-live="polite">
-        Preparing your surprise...
+        Redirecting...
     </p>
 
-    <button type="button" onclick="goNow()">
-        Continue now
-    </button>
+    <button onclick="goNow()">Go to video now</button>
 </div>
 
 <footer>
-    Fearneroll'd Generator · A custom internet prank
+Fearneroll'd Generator · Have you been Fearneroll'd?
 </footer>
 
 <script>
-(function () {
+(function() {
 
-    "use strict";
+"use strict";
 
-    var VIDEO =
-        "https://www.youtube.com/watch?v=06_41mktQmA";
+var VIDEO = "https://www.youtube.com/watch?v=06_41mktQmA";
+var timer = null;
+var started = 0;
+var duration = 1000;
+var redirected = false;
 
-    var timer = null;
-    var remaining = 3;
-
-    function getCount() {
-        try {
-            return parseInt(
-                localStorage.getItem("fearneroll_count") || "0",
-                10
-            ) || 0;
-        } catch (error) {
-            return 0;
-        }
+function count() {
+    try {
+        return Number(localStorage.getItem("fearne_count")) || 0;
+    } catch(e) {
+        return 0;
     }
+}
 
-    function updateCount() {
-        document.getElementById("count").textContent =
-            getCount();
-    }
+function updateCount() {
+    document.getElementById("count").textContent = count();
+}
 
-    function generate() {
-        var delay = parseInt(
-            document.getElementById("delay").value,
-            10
-        );
+function generate() {
+    var delay = Number(document.getElementById("delay").value);
+    var link = new URL(window.location.href);
 
-        if (isNaN(delay)) {
-            delay = 3;
-        }
+    link.search = "";
+    link.hash = "";
 
-        var link = new URL(window.location.href);
-
-        link.search = "";
-        link.hash = "";
-
-        link.searchParams.set("roll", "1");
-        link.searchParams.set("delay", delay);
-        link.searchParams.set(
-            "id",
-            Math.random().toString(36).substring(2, 10)
-        );
-
-        document.getElementById("output").value =
-            link.href;
-
-        document.getElementById("result").style.display =
-            "block";
-
-        try {
-            localStorage.setItem(
-                "fearneroll_count",
-                String(getCount() + 1)
-            );
-        } catch (error) {
-            // Link generation still works without storage.
-        }
-
-        updateCount();
-
-        document.getElementById("copyStatus").textContent = "";
-    }
-
-    function copyLink() {
-        var output = document.getElementById("output");
-
-        output.focus();
-        output.select();
-
-        if (navigator.clipboard &&
-            window.isSecureContext) {
-
-            navigator.clipboard.writeText(output.value)
-                .then(function () {
-                    document.getElementById("copyStatus")
-                        .textContent = "Link copied!";
-                })
-                .catch(function () {
-                    fallbackCopy(output);
-                });
-
-        } else {
-            fallbackCopy(output);
-        }
-    }
-
-    function fallbackCopy(output) {
-        try {
-            var success = document.execCommand("copy");
-
-            document.getElementById("copyStatus")
-                .textContent = success ?
-                "Link copied!" :
-                "Please copy the selected link manually.";
-
-        } catch (error) {
-            document.getElementById("copyStatus")
-                .textContent =
-                "Please copy the selected link manually.";
-        }
-    }
-
-    function testLink() {
-        var link = document.getElementById("output").value;
-
-        window.open(link, "_blank");
-    }
-
-    function resetCount() {
-        try {
-            localStorage.removeItem("fearneroll_count");
-        } catch (error) {
-            // Statistics storage may be unavailable.
-        }
-
-        updateCount();
-    }
-
-    function goNow() {
-        if (timer !== null) {
-            clearInterval(timer);
-            timer = null;
-        }
-
-        window.location.replace(VIDEO);
-    }
-
-    function startRoll() {
-        document.getElementById("generator").style.display =
-            "none";
-
-        document.getElementById("rollpage").style.display =
-            "block";
-
-        var params = new URLSearchParams(window.location.search);
-
-        var requestedDelay = parseInt(
-            params.get("delay"),
-            10
-        );
-
-        if (isNaN(requestedDelay)) {
-            requestedDelay = 3;
-        }
-
-        // Always show the landing page for at least 3 seconds.
-        remaining = Math.max(
-            3,
-            Math.min(requestedDelay, 30)
-        );
-
-        var display = document.getElementById("countdown");
-
-        function tick() {
-            if (remaining <= 0) {
-                display.textContent = "Redirecting...";
-                goNow();
-                return;
-            }
-
-            display.textContent =
-                "Redirecting in " + remaining +
-                " seconds...";
-
-            remaining--;
-        }
-
-        tick();
-
-        timer = setInterval(tick, 1000);
-    }
-
-    // Expose functions to the page buttons.
-    window.generate = generate;
-    window.copyLink = copyLink;
-    window.testLink = testLink;
-    window.resetCount = resetCount;
-    window.goNow = goNow;
-
-    updateCount();
-
-    // Detect generated Fearneroll'd links.
-    var parameters = new URLSearchParams(
-        window.location.search
+    link.searchParams.set("roll", "1");
+    link.searchParams.set("delay", delay);
+    link.searchParams.set(
+        "id",
+        Math.random().toString(36).substring(2, 12)
     );
 
-    if (parameters.get("roll") === "1") {
-        startRoll();
+    document.getElementById("output").value = link.href;
+    document.getElementById("result").style.display = "block";
+
+    try {
+        localStorage.setItem("fearne_count", count() + 1);
+    } catch(e) {}
+
+    updateCount();
+    document.getElementById("copyStatus").textContent = "";
+}
+
+function copyLink() {
+    var output = document.getElementById("output");
+
+    output.focus();
+    output.select();
+
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(output.value)
+        .then(function() {
+            document.getElementById("copyStatus").textContent =
+                "Copied successfully!";
+        })
+        .catch(function() {
+            fallbackCopy(output);
+        });
+    } else {
+        fallbackCopy(output);
     }
+}
+
+function fallbackCopy(output) {
+    try {
+        var ok = document.execCommand("copy");
+        document.getElementById("copyStatus").textContent =
+            ok ? "Copied successfully!" : "Copy manually using Ctrl+C.";
+    } catch(e) {
+        document.getElementById("copyStatus").textContent =
+            "Copy manually using Ctrl+C.";
+    }
+}
+
+function testLink() {
+    window.open(document.getElementById("output").value, "_blank");
+}
+
+function resetCount() {
+    try {
+        localStorage.removeItem("fearne_count");
+    } catch(e) {}
+    updateCount();
+}
+
+function goNow() {
+    if (redirected) return;
+    redirected = true;
+
+    if (timer !== null) {
+        clearInterval(timer);
+    }
+
+    window.location.replace(VIDEO);
+}
+
+function startRoll() {
+    document.getElementById("generator").style.display = "none";
+    document.getElementById("rollpage").style.display = "block";
+
+    var params = new URLSearchParams(window.location.search);
+    var seconds = Number(params.get("delay"));
+
+    if (!Number.isFinite(seconds)) seconds = 1;
+
+    seconds = Math.max(0, Math.min(seconds, 30));
+
+    // Give the page a brief moment to render even for instant links.
+    duration = Math.max(seconds * 1000, 250);
+    started = Date.now();
+
+    var countdown = document.getElementById("countdown");
+    var bar = document.getElementById("bar");
+
+    function tick() {
+        var elapsed = Date.now() - started;
+        var remaining = Math.max(0, duration - elapsed);
+        var percentage = remaining / duration * 100;
+
+        bar.style.width = percentage + "%";
+
+        if (remaining <= 0) {
+            countdown.textContent = "Redirecting...";
+            goNow();
+            return;
+        }
+
+        countdown.textContent =
+            "Redirecting in " +
+            (remaining / 1000).toFixed(1) +
+            " seconds...";
+    }
+
+    tick();
+    timer = setInterval(tick, 50);
+}
+
+window.generate = generate;
+window.copyLink = copyLink;
+window.testLink = testLink;
+window.resetCount = resetCount;
+window.goNow = goNow;
+
+updateCount();
+
+var params = new URLSearchParams(window.location.search);
+
+if (params.get("roll") === "1") {
+    startRoll();
+}
 
 })();
 </script>
