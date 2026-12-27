@@ -4,32 +4,39 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#292929">
+<meta name="description" content="Create and share Fearneroll'd links.">
 <title>Fearneroll'd Generator</title>
+
 <style>
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
 
 body {
     margin: 0;
     background: #e9e9e9;
     color: #222;
-    font-family: Arial, sans-serif;
+    font-family: Arial, Helvetica, sans-serif;
 }
 
 header {
     background: #292929;
     color: white;
-    padding: 25px 15px;
     text-align: center;
+    padding: 24px 12px;
     border-bottom: 5px solid #777;
 }
 
 header h1 {
-    font-size: 34px;
     margin: 0;
-    letter-spacing: -1px;
+    font-size: 34px;
 }
 
-header p { color: #ccc; }
+header p {
+    color: #ccc;
+    margin-bottom: 0;
+}
 
 main {
     background: white;
@@ -45,8 +52,7 @@ h2 {
     padding-bottom: 12px;
 }
 
-.description {
-    color: #555;
+p {
     line-height: 1.5;
 }
 
@@ -58,12 +64,15 @@ h2 {
     overflow-wrap: anywhere;
 }
 
-.video strong { display: block; margin-bottom: 8px; }
+.video strong {
+    display: block;
+    margin-bottom: 8px;
+}
 
 button, select {
+    font-size: 14px;
     padding: 11px 15px;
     border: 1px solid #222;
-    font-size: 14px;
 }
 
 button {
@@ -73,7 +82,14 @@ button {
     margin: 4px 3px 4px 0;
 }
 
-button:hover { background: #555; }
+button:hover {
+    background: #555;
+}
+
+button:focus, select:focus {
+    outline: 2px solid #777;
+    outline-offset: 2px;
+}
 
 select {
     background: white;
@@ -93,6 +109,7 @@ select {
     padding: 12px;
     border: 1px solid #aaa;
     margin: 8px 0;
+    font-size: 14px;
 }
 
 .notice {
@@ -100,6 +117,7 @@ select {
     padding: 12px;
     font-size: 13px;
     color: #555;
+    margin-top: 20px;
 }
 
 footer {
@@ -115,9 +133,32 @@ footer {
     padding: 100px 20px;
 }
 
-#rollpage h1 { font-size: 38px; }
+#rollpage h1 {
+    font-size: 38px;
+}
+
+#rollpage p {
+    color: #555;
+}
+
+#countdown {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+@media (max-width: 650px) {
+    main {
+        margin: 15px;
+        padding: 18px;
+    }
+
+    #rollpage {
+        padding-top: 65px;
+    }
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -126,59 +167,90 @@ footer {
 </header>
 
 <main id="generator">
+
     <h2>Generate a Fearneroll'd link</h2>
 
-    <p class="description">
+    <p>
         Welcome to Fearneroll'd! Generate your own
         Fearneroll'd link and share it with your friends.
     </p>
 
     <div class="video">
         <strong>Selected Fearneroll video:</strong>
-        YouTube: 06_41mktQmA
+        YouTube video ID: 06_41mktQmA
         <br>
-        <small>Destination is permanently set.</small>
+        <small>Destination permanently selected.</small>
     </div>
 
     <label for="delay"><strong>Redirect countdown:</strong></label>
     <br>
+
     <select id="delay">
-        <option value="0">Instant redirect</option>
-        <option value="2">2 seconds</option>
-        <option value="3" selected>3 seconds</option>
+        <option value="3">3 seconds</option>
         <option value="5">5 seconds</option>
         <option value="10">10 seconds</option>
+        <option value="15">15 seconds</option>
+        <option value="30">30 seconds</option>
     </select>
 
     <p>
-        <button onclick="generate()">Generate Fearneroll'd link</button>
+        <button type="button" onclick="generate()">
+            Generate Fearneroll'd link
+        </button>
     </p>
 
     <div id="result">
         <h3>Your link is ready!</h3>
-        <input id="output" readonly>
-        <button onclick="copyLink()">Copy link</button>
-        <button onclick="testLink()">Test link</button>
-        <button onclick="generate()">Generate another</button>
-        <p id="copyStatus"></p>
+
+        <input id="output" type="text" readonly>
+
+        <button type="button" onclick="copyLink()">
+            Copy link
+        </button>
+
+        <button type="button" onclick="testLink()">
+            Test link
+        </button>
+
+        <button type="button" onclick="generate()">
+            Generate another
+        </button>
+
+        <p id="copyStatus" aria-live="polite"></p>
     </div>
 
     <hr>
 
     <h3>Generator statistics</h3>
-    <p>Links generated on this browser: <strong id="count">0</strong></p>
-    <button onclick="resetCount()">Reset statistics</button>
+
+    <p>
+        Links generated on this browser:
+        <strong id="count">0</strong>
+    </p>
+
+    <button type="button" onclick="resetCount()">
+        Reset statistics
+    </button>
 
     <div class="notice">
-        All generated links lead to the same selected video.
+        All Fearneroll'd links lead to the same selected video.
         No accounts or database required.
     </div>
+
 </main>
 
 <div id="rollpage">
     <h1>You've been Fearneroll'd!</h1>
-    <p id="countdown">Preparing your surprise...</p>
-    <button onclick="goNow()">Continue now</button>
+
+    <p>Congratulations! You've found a Fearneroll'd link.</p>
+
+    <p id="countdown" aria-live="polite">
+        Preparing your surprise...
+    </p>
+
+    <button type="button" onclick="goNow()">
+        Continue now
+    </button>
 </div>
 
 <footer>
@@ -186,95 +258,203 @@ footer {
 </footer>
 
 <script>
-const VIDEO = "https://www.youtube.com/watch?v=06_41mktQmA";
+(function () {
 
-let timer;
+    "use strict";
 
-function getCount() {
-    return Number(localStorage.getItem("fearneroll_count") || 0);
-}
+    var VIDEO =
+        "https://www.youtube.com/watch?v=06_41mktQmA";
 
-function updateCount() {
-    document.getElementById("count").textContent = getCount();
-}
+    var timer = null;
+    var remaining = 3;
 
-function generate() {
-    const delay = document.getElementById("delay").value;
-
-    const link = new URL(location.pathname, location.origin);
-    link.searchParams.set("roll", "1");
-    link.searchParams.set("delay", delay);
-    link.searchParams.set("id", Math.random().toString(36).slice(2, 9));
-
-    document.getElementById("output").value = link.href;
-    document.getElementById("result").style.display = "block";
-
-    localStorage.setItem("fearneroll_count", getCount() + 1);
-    updateCount();
-    document.getElementById("copyStatus").textContent = "";
-}
-
-async function copyLink() {
-    const value = document.getElementById("output").value;
-
-    try {
-        await navigator.clipboard.writeText(value);
-        document.getElementById("copyStatus").textContent =
-            "Link copied successfully!";
-    } catch {
-        document.getElementById("output").select();
-        document.execCommand("copy");
-        document.getElementById("copyStatus").textContent =
-            "Copy attempted. Check your clipboard.";
+    function getCount() {
+        try {
+            return parseInt(
+                localStorage.getItem("fearneroll_count") || "0",
+                10
+            ) || 0;
+        } catch (error) {
+            return 0;
+        }
     }
-}
 
-function testLink() {
-    window.open(document.getElementById("output").value, "_blank");
-}
+    function updateCount() {
+        document.getElementById("count").textContent =
+            getCount();
+    }
 
-function resetCount() {
-    localStorage.removeItem("fearneroll_count");
-    updateCount();
-}
+    function generate() {
+        var delay = parseInt(
+            document.getElementById("delay").value,
+            10
+        );
 
-function goNow() {
-    clearInterval(timer);
-    location.replace(VIDEO);
-}
-
-function startRoll() {
-    document.getElementById("generator").style.display = "none";
-    document.getElementById("rollpage").style.display = "block";
-
-    let remaining = Math.min(
-        Math.max(Number(new URLSearchParams(location.search)
-        .get("delay")) || 0, 0), 30
-    );
-
-    const display = document.getElementById("countdown");
-
-    function tick() {
-        if (remaining <= 0) {
-            display.textContent = "Redirecting...";
-            goNow();
-            return;
+        if (isNaN(delay)) {
+            delay = 3;
         }
 
-        display.textContent =
-            "Redirecting in " + remaining + " seconds...";
-        remaining--;
+        var link = new URL(window.location.href);
+
+        link.search = "";
+        link.hash = "";
+
+        link.searchParams.set("roll", "1");
+        link.searchParams.set("delay", delay);
+        link.searchParams.set(
+            "id",
+            Math.random().toString(36).substring(2, 10)
+        );
+
+        document.getElementById("output").value =
+            link.href;
+
+        document.getElementById("result").style.display =
+            "block";
+
+        try {
+            localStorage.setItem(
+                "fearneroll_count",
+                String(getCount() + 1)
+            );
+        } catch (error) {
+            // Link generation still works without storage.
+        }
+
+        updateCount();
+
+        document.getElementById("copyStatus").textContent = "";
     }
 
-    tick();
-    timer = setInterval(tick, 1000);
-}
+    function copyLink() {
+        var output = document.getElementById("output");
 
-updateCount();
+        output.focus();
+        output.select();
 
-if (new URLSearchParams(location.search).get("roll") === "1") {
-    startRoll();
-}
+        if (navigator.clipboard &&
+            window.isSecureContext) {
+
+            navigator.clipboard.writeText(output.value)
+                .then(function () {
+                    document.getElementById("copyStatus")
+                        .textContent = "Link copied!";
+                })
+                .catch(function () {
+                    fallbackCopy(output);
+                });
+
+        } else {
+            fallbackCopy(output);
+        }
+    }
+
+    function fallbackCopy(output) {
+        try {
+            var success = document.execCommand("copy");
+
+            document.getElementById("copyStatus")
+                .textContent = success ?
+                "Link copied!" :
+                "Please copy the selected link manually.";
+
+        } catch (error) {
+            document.getElementById("copyStatus")
+                .textContent =
+                "Please copy the selected link manually.";
+        }
+    }
+
+    function testLink() {
+        var link = document.getElementById("output").value;
+
+        window.open(link, "_blank");
+    }
+
+    function resetCount() {
+        try {
+            localStorage.removeItem("fearneroll_count");
+        } catch (error) {
+            // Statistics storage may be unavailable.
+        }
+
+        updateCount();
+    }
+
+    function goNow() {
+        if (timer !== null) {
+            clearInterval(timer);
+            timer = null;
+        }
+
+        window.location.replace(VIDEO);
+    }
+
+    function startRoll() {
+        document.getElementById("generator").style.display =
+            "none";
+
+        document.getElementById("rollpage").style.display =
+            "block";
+
+        var params = new URLSearchParams(window.location.search);
+
+        var requestedDelay = parseInt(
+            params.get("delay"),
+            10
+        );
+
+        if (isNaN(requestedDelay)) {
+            requestedDelay = 3;
+        }
+
+        // Always show the landing page for at least 3 seconds.
+        remaining = Math.max(
+            3,
+            Math.min(requestedDelay, 30)
+        );
+
+        var display = document.getElementById("countdown");
+
+        function tick() {
+            if (remaining <= 0) {
+                display.textContent = "Redirecting...";
+                goNow();
+                return;
+            }
+
+            display.textContent =
+                "Redirecting in " + remaining +
+                " seconds...";
+
+            remaining--;
+        }
+
+        tick();
+
+        timer = setInterval(tick, 1000);
+    }
+
+    // Expose functions to the page buttons.
+    window.generate = generate;
+    window.copyLink = copyLink;
+    window.testLink = testLink;
+    window.resetCount = resetCount;
+    window.goNow = goNow;
+
+    updateCount();
+
+    // Detect generated Fearneroll'd links.
+    var parameters = new URLSearchParams(
+        window.location.search
+    );
+
+    if (parameters.get("roll") === "1") {
+        startRoll();
+    }
+
+})();
 </script>
+
 </body>
 </html>
